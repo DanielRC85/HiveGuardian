@@ -1,120 +1,67 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * Generated with the TypeScript template
- * https://github.com/react-native-community/react-native-template-typescript
- *
- * @format
- */
+import React from 'react';
+import { SafeAreaView, StatusBar, View, Alert } from 'react-native';
 
-import React, {type PropsWithChildren} from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  useColorScheme,
-  View,
-} from 'react-native';
+// Importamos tus componentes creados
+import { AppText, AppButton } from './src/ui/atoms';
+import { AppInput } from './src/ui/molecules/form/AppInput';
+import { theme } from './src/theme/tokens';
 
-import {
-  Colors,
-  DebugInstructions,
-  Header,
-  LearnMoreLinks,
-  ReloadInstructions,
-} from 'react-native/Libraries/NewAppScreen';
-
-const Section: React.FC<
-  PropsWithChildren<{
-    title: string;
-  }>
-> = ({children, title}) => {
-  const isDarkMode = useColorScheme() === 'dark';
+const App = (): React.JSX.Element => {
   return (
-    <View style={styles.sectionContainer}>
-      <Text
-        style={[
-          styles.sectionTitle,
-          {
-            color: isDarkMode ? Colors.white : Colors.black,
-          },
-        ]}>
-        {title}
-      </Text>
-      <Text
-        style={[
-          styles.sectionDescription,
-          {
-            color: isDarkMode ? Colors.light : Colors.dark,
-          },
-        ]}>
-        {children}
-      </Text>
-    </View>
-  );
-};
+    <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }}>
+      <StatusBar barStyle="dark-content" backgroundColor={theme.colors.background} />
 
-const App = () => {
-  const isDarkMode = useColorScheme() === 'dark';
+      <View style={{ flex: 1, padding: theme.spacing.lg, justifyContent: 'center' }}>
 
-  const backgroundStyle = {
-    backgroundColor: isDarkMode ? Colors.darker : Colors.lighter,
-  };
+        {/* 1. Prueba de Tipografía */}
+        <AppText variant="title" centered style={{ marginBottom: 10 }}>
+          HIVE Guardián
+        </AppText>
+        <AppText variant="body" centered color="muted" style={{ marginBottom: 40 }}>
+          Prueba de Componentes V1.1
+        </AppText>
 
-  return (
-    <SafeAreaView style={backgroundStyle}>
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={backgroundStyle.backgroundColor}
-      />
-      <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
-        style={backgroundStyle}>
-        <Header />
-        <View
-          style={{
-            backgroundColor: isDarkMode ? Colors.black : Colors.white,
-          }}>
-          <Section title="Step One">
-            Edit <Text style={styles.highlight}>App.tsx</Text> to change this
-            screen and then come back to see your edits.
-          </Section>
-          <Section title="See Your Changes">
-            <ReloadInstructions />
-          </Section>
-          <Section title="Debug">
-            <DebugInstructions />
-          </Section>
-          <Section title="Learn More">
-            Read the docs to discover what to do next:
-          </Section>
-          <LearnMoreLinks />
-        </View>
-      </ScrollView>
+        {/* 2. Prueba de Molécula (Input) */}
+        <AppInput
+          label="Correo Electrónico"
+          placeholder="ejemplo@hive.com"
+          keyboardType="email-address"
+        />
+
+        <AppInput
+          label="Contraseña"
+          placeholder="******"
+          secureTextEntry
+          error="Prueba de error visual" // Para ver el borde rojo
+        />
+
+        <View style={{ height: 20 }} />
+
+        {/* 3. Prueba de Átomos (Botones) */}
+        <AppButton
+          title="Iniciar Sesión"
+          onPress={() => Alert.alert('HIVE', '¡El botón Primary funciona!')}
+        />
+
+        <View style={{ height: 10 }} />
+
+        <AppButton
+          title="Crear Cuenta"
+          preset="outline"
+          onPress={() => Alert.alert('HIVE', '¡El botón Outline funciona!')}
+        />
+
+        <View style={{ height: 10 }} />
+
+        <AppButton
+          title="ALERTA DE PÁNICO"
+          preset="danger"
+          onPress={() => Alert.alert('EMERGENCIA', 'Botón de pánico activado')}
+        />
+
+      </View>
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  sectionContainer: {
-    marginTop: 32,
-    paddingHorizontal: 24,
-  },
-  sectionTitle: {
-    fontSize: 24,
-    fontWeight: '600',
-  },
-  sectionDescription: {
-    marginTop: 8,
-    fontSize: 18,
-    fontWeight: '400',
-  },
-  highlight: {
-    fontWeight: '700',
-  },
-});
 
 export default App;
