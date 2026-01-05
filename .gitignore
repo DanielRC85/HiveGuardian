@@ -1,64 +1,36 @@
-# OSX
-#
-.DS_Store
+# HIVE GUARDIÁN - MASTER GITIGNORE
+# Basado en Manual de Infraestructura y Stack Híbrido
 
-# Xcode
-#
-build/
-*.pbxuser
-!default.pbxuser
-*.mode1v3
-!default.mode1v3
-*.mode2v3
-!default.mode2v3
-*.perspectivev3
-!default.perspectivev3
-xcuserdata
-*.xccheckout
-*.moved-aside
-DerivedData
-*.hmap
-*.ipa
-*.xcuserstate
-ios/.xcode.env.local
-
-# Android/IntelliJ
-#
-build/
-.idea
-.gradle
-local.properties
-*.iml
-*.hprof
-.cxx/
-
-# node.js
-#
+# Dependencias
 node_modules/
 npm-debug.log
 yarn-error.log
 
-# BUCK
-buck-out/
-\.buckd/
-*.keystore
-!debug.keystore
+# React Native & Metro
+.metro/
+coverage/
+.rpc/
 
-# fastlane
-#
-# It is recommended to not store the screenshots in the git repo. Instead, use fastlane to re-generate the
-# screenshots whenever they are needed.
-# For more information about the recommended setup visit:
-# https://docs.fastlane.tools/best-practices/source-control/
+# Android (CRÍTICO: Evita subir binarios compilados)
+android/app/build/
+android/app/src/main/assets/index.android.bundle
+android/build/
+android/.gradle/
+android/local.properties
+android/*.iml
+android/.idea/
 
-**/fastlane/report.xml
-**/fastlane/Preview.html
-**/fastlane/screenshots
-**/fastlane/test_output
+# iOS
+ios/Pods/
+ios/build/
+ios/*.xcworkspace/
 
-# Bundle artifact
-*.jsbundle
+# IDE & Sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+ehthumbs.db
 
-# Ruby / CocoaPods
-/ios/Pods/
-/vendor/bundle/
+# Configuración Local
+.env
